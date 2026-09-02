@@ -1,5 +1,6 @@
 import type {
   BookmarkAction,
+  ChromeProfile,
   FunctionAction,
   Item,
   ReactAction,
@@ -12,7 +13,6 @@ export type UserItem = {
 }
 
 type FriendlyName = string
-type ChromeProfile = string
 export type ChromeProfiles = Record<FriendlyName, ChromeProfile> | false
 
 export type Theme = {

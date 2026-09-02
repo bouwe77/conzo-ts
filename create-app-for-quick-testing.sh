@@ -12,8 +12,34 @@ cd app-for-quick-testing
 
 # Create index.js that imports Conzo from the dist folder and starts the app
 echo '#!/usr/bin/env node
+import React from "react"
 import { createApp } from "../dist/index.js"
-createApp({ theme: { color: "magentaBright" }}).start()' > index.js
+import { GoogleChromeWithProfile } from "../dist/GoogleChrome.js"
+
+createApp({
+  theme: { color: "magentaBright" },
+  chromeProfiles: {
+    Default: "Default",
+    "Default (incognito)": { profile: "Default", incognito: true },
+  },
+  items: [
+    {
+      name: "Google Chrome with profile",
+      action: () => React.createElement(GoogleChromeWithProfile),
+    },
+    {
+      name: "GitHub with profile",
+      action: () => React.createElement(GoogleChromeWithProfile, { url: "https://github.com" }),
+    },
+    {
+      name: "GitHub (incognito bookmark)",
+      action: {
+        url: "https://github.com",
+        profile: { profile: "Default", incognito: true },
+      },
+    },
+  ],
+}).start()' > index.js
 
 chmod +x index.js
 

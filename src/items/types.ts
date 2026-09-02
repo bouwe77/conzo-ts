@@ -18,10 +18,20 @@ export type ReactItem = BaseItem<'Show UI'> & {
   action: ReactAction
 }
 
+// Chrome profiles
+// Either a Chrome profile directory name, or an object so a profile can also
+// be opened in an incognito window.
+export type ChromeProfile =
+  | string
+  | {
+      profile?: string
+      incognito?: boolean
+    }
+
 // Bookmarks
 export type BookmarkInfo = {
   browser?: string
-  profile?: string
+  profile?: ChromeProfile
   url: string
 }
 export type BookmarkAction = BookmarkInfo

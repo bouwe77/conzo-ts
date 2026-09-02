@@ -2,7 +2,7 @@ import React from 'react'
 import { Box, Text } from 'ink'
 import { useView } from './ViewContext.js'
 import { useConfig } from './config/ConfigContext.js'
-import type { BookmarkInfo } from './items/types.js'
+import type { BookmarkInfo, ChromeProfile } from './items/types.js'
 import { spawnProcess } from './helpers/spawnProcess.js'
 import { SelectBox } from './SelectBox.js'
 
@@ -10,12 +10,24 @@ import { SelectBox } from './SelectBox.js'
 
 const DEFAULT_PROFILE = 'Default'
 
-export const openChrome = async (profile: string, url?: string) => {
+export const openChrome = async (
+  chromeProfile: ChromeProfile,
+  url?: string,
+) => {
+  const { profile, incognito } =
+    typeof chromeProfile === 'string'
+      ? { profile: chromeProfile, incognito: false }
+      : {
+          profile: chromeProfile.profile ?? DEFAULT_PROFILE,
+          incognito: chromeProfile.incognito ?? false,
+        }
+
   await spawnProcess('open', [
     '-na',
     'Google Chrome',
     '--args',
     `--profile-directory=${profile}`,
+    ...(incognito ? ['--incognito'] : []),
     ...(url ? [url] : []),
   ])
 }
